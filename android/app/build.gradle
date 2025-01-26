@@ -1,0 +1,56 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+android {
+    namespace = "com.example.aviatorpredictorpro.aviator_predictor_pro"
+    compileSdk = 34 // Ensure you use a valid compile SDK version
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17 // Use Java 17
+        targetCompatibility = JavaVersion.VERSION_17 // Use Java 17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17" // Use JVM target version 17
+    }
+
+    defaultConfig {
+        applicationId = "com.example.aviatorpredictorpro.aviator_predictor_pro"
+        minSdk = 21 // Set your minimum SDK version
+        targetSdk = 34 // Set your target SDK version
+        versionCode = 1 // Set your version code
+        versionName = "1.0" // Set your version name
+    }
+
+    // Move the signingConfigs block above the buildTypes block
+    signingConfigs {
+        release {
+            keyAlias 'aviatorpredictorpro' // Replace with your key alias
+            keyPassword 'Legacy' // Replace with your key password
+            storeFile file('aviatorpredictorpro.jks') // Replace with your keystore file path
+            storePassword 'Legacy' // Replace with your keystore password
+        }
+    }
+
+    buildTypes {
+        release {
+            signingConfig signingConfigs.release // Use your release signing config
+            minifyEnabled true // Enable code shrinking and obfuscation
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core-ktx:1.10.0' // Use the latest version
+    implementation 'androidx.preference:preference:1.2.0' // Ensure you have this if using shared preferences
+    // Add any additional dependencies your app requires
+}
+
+flutter {
+    source = "../.."
+}
